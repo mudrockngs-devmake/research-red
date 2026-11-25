@@ -43,6 +43,8 @@ The game plays each fight many times with the AI on both sides (yours plays like
 |---|---|---|---|---|---|---|
 | Lab: you and Ivy vs Elm and Jenny (double) | your starter + Ivy's, Lv 5 (the scene's own) | 44 of 50 (88%) | 5.4 | 0.5 | 1.8 | 2026-10-30, v0.0.23 (d31b7afd1-dirty) |
 | Route 22: the 6v6 double with Ivy vs Elm and Jenny | debug 4 team: starter, Bulbasaur, Spearow, Rattata, Mankey, Nidoran M, all Lv 12 | 32 of 50 (64%) | 17.4 | 4.6 | 5.3 | 2026-10-30, v0.0.23 (d31b7afd1-dirty) |
+| Oak's Lab: the Oak + Daisy double, first time (0 badges: Lv 10) | debug 10 team, all Lv 14 (the cap before Brock; no badge) | 50 of 50 (100%) | 15.3 | 2.4 | 6.0 | 2026-11-25, v0.0.23 (92172c8ce-dirty) |
+| Home: Delia's double, first time (0 badges: Mimey's team at Lv 14) | debug 10 team, all Lv 14 (the cap before Brock; no badge) | 0 of 50 (0%) | 8.1 | 6.0 | 1.5 | 2026-11-25, v0.0.23 (92172c8ce-dirty) |
 | Pewter: Elm and Jenny's rematch outside the Pokémon Center | debug 10 team, all Lv 14 (the cap before Brock, the same level as Elm and Jenny; 1 badge) | 4 of 50 (8%) | 16.2 | 5.8 | 3.5 | 2026-10-30, v0.0.23 (d31b7afd1-dirty) |
 | Pewter Gym: Brock | debug 10 team, all Lv 14 (no badge, at the cap) | 50 of 50 (100%) | 8.6 | 0.3 | 6.0 | 2026-10-30, v0.0.23 (d31b7afd1-dirty) |
 

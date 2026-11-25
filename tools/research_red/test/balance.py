@@ -51,6 +51,25 @@ def brock_setup():
             + ready("gym") + step("UP", 16) + ["press UP 6", "wait 20"])
 
 
+def pallet_before_brock(walk):
+    """#163: Debug 10's Lv 14 team (the cap before Brock), Ranch Pager > Fly to
+    Pallet (smoke.py's route, without test mode), then `walk` to the person; the
+    badge is taken back last, so their team is the 0-badge tier (Oak + Daisy Lv 10,
+    Delia Lv 14), as when you first meet them between Route 22 and Brock."""
+    fly = smoke.fly_to_pallet_after_brock()
+    skip = ["load @bedroom"] + smoke.after_brock_test_mode()
+    assert fly[:len(skip)] == skip
+    return (debug_script(smoke.SCRIPT_AFTER_BROCK) + fly[len(skip):] + walk()
+            + T.clear_flag("FLAG_BADGE01_GET") + T.clear_flag("FLAG_DEFEATED_BROCK"))
+
+
+# the walks from smoke.py's sc_oak_rematch / sc_delia_battle (landing spot (6,8));
+# functions, because ready() needs the game's memory map, loaded later
+OAK_WALK = lambda: (step("DOWN") + step("RIGHT", 6) + step("DOWN", 5) + step("RIGHT", 4) + step("UP")
+            + ready("lab") + step("UP", 8) + ["press UP 6", "wait 20"])
+DELIA_WALK = lambda: (step("UP") + ready("home") + step("UP", 5) + step("RIGHT", 4) + ["press DOWN 6", "wait 20"])
+
+
 # name: (setup up to just before the fight, what starts it, description, the team guess)
 FIGHTS = {
     "lab": (lambda: debug_script(smoke.SCRIPT_LAB),
@@ -61,6 +80,14 @@ FIGHTS = {
                 lambda: step("LEFT"),
                 "Route 22: the 6v6 double with Ivy vs Elm and Jenny",
                 "debug 4 team: starter, Bulbasaur, Spearow, Rattata, Mankey, Nidoran M, all Lv 12"),
+    "oak": (lambda: pallet_before_brock(OAK_WALK),
+            lambda: ["press A", "wait 60"],
+            "Oak's Lab: the Oak + Daisy double, first time (0 badges: Lv 10)",
+            "debug 10 team, all Lv 14 (the cap before Brock; no badge)"),
+    "delia": (lambda: pallet_before_brock(DELIA_WALK),
+              lambda: ["press A", "wait 90"],
+              "Home: Delia's double, first time (0 badges: Mimey's team at Lv 14)",
+              "debug 10 team, all Lv 14 (the cap before Brock; no badge)"),
     "pewter": (lambda: debug_script(smoke.SCRIPT_AFTER_BROCK) + step("LEFT", 5) + ["wait 20", "press UP 6", "wait 20"],
                lambda: ["press A", "wait 30"],
                "Pewter: Elm and Jenny's rematch outside the Pokémon Center",

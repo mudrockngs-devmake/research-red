@@ -13,7 +13,7 @@ _Last updated: 2026-11-25 (STATUS trim; game unchanged since 2026-10-31)_
 
 ## Waiting on the owner
 - [ ] Spot check v0.0.23: `F:\ROM-DATABASE\ROMs\gba\RomhackDev\ResearchRed_v0.0.23 - what to check.txt`
-- [ ] Balance: Pewter rematch with Elm and Jenny wins 8% at the cap (Lv 14), Brock 100%: tune it or keep it hard? (#162)
+- [ ] Balance: Pewter rematch with Elm and Jenny wins 8% at the cap (Lv 14), Brock 100%: tune it or keep it hard? (#162) New 2026-11-25: Delia's first battle wins 0% (Oak + Daisy 100%): lower her levels, or keep her as the optional hard one? (#163)
 - [ ] Try the viewer and the hub's look, Today screen, Settings, desktop shortcut.
 - [ ] The 3 questions at the end of `docs/ART_BIBLE.md`.
 - [ ] Rework draft lines: Oak's grant / Lab Supplies, the lab's Oak rounds (#105), the aide's PC topic, Slowking's pages.
@@ -34,7 +34,8 @@ _Last updated: 2026-11-25 (STATUS trim; game unchanged since 2026-10-31)_
 - [x] Watch mode (owner 2026-11-02): done 2026-11-25. `smoke.py --window lab` plays scenes in a visible window at normal speed (Tab fast-forwards); docs/TESTING.md. Tested on breakfast (picture in the E: screenshots folder).
 - [x] Lessons from mecha64 (2026-11-02): (1) safety check before saves: done (b172e6e25); (2) look at every picture before showing it: rule in CLAUDE.md + TESTING.md (2026-11-25); (3) stray file: see Waiting on the owner.
 - [x] Visual theming overhaul (2026-10-30): already shipped in v0.0.23 (CHANGELOG, DESIGN "Interface look"). The suggestions you asked for (font colour, coloured-text rule for #161): draft `docs/drafts/theming-suggestions-2026-11-25.md`.
-- [ ] Filed as issues, for later: #166 Pewter scene order (v0.0.28), #161 coloured text (v0.0.25), #164 Day Care and level caps, #165 trainer AI, #163 measure the first fights (v0.0.26).
+- [ ] Filed as issues, for later: #166 Pewter scene order (v0.0.28), #161 coloured text (v0.0.25, rule suggested in the theming draft), #164 Day Care and level caps, #165 trainer AI.
+- [x] #163 measure the first fights: done 2026-11-25 (balance.py `oak`, `delia`; BALANCE.md). Lv 14 team, no badge: Oak + Daisy (Lv 10) won 50 of 50; Delia (Lv 14 double, Mimey's Confusion + Oddish's Mega Drain) won 0 of 50, all 6 of yours faint in ~8 turns. FireRed's Route 22 rival is 2 Pokémon at Lv 9, so Delia is far harder. Issue not updated (nothing sent online).
 
 ## Open threads
 - Not played since the seating change: reaching lunch by saying yes outside the Center.
