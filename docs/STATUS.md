@@ -22,6 +22,7 @@ _Last updated: 2026-11-25 (STATUS trim; game unchanged since 2026-10-31)_
 ## Next up
 - **v0.0.24 Pallet and Daisy's house** (Gerald #113, the lunch rows), then a full playthrough round (due after v0.0.23).
 - Later builds: v0.0.25 text and menus, v0.0.26 levels and balance, v0.0.27 moves and evolution, v0.0.28 battle pictures, v0.0.29 the lab's look. Then #142, #121, #114 and the rest of ROADMAP.md.
+- 2026-11-25: added `tools/check-all.sh` (+ `tools/checks.txt`: rr_check.py, check_history.sh), template style, ~3 s full / under 1 s `--quick`; never builds the ROM. `check-projects` now finds it.
 - Owner tasks: #129 credits list, #130 Oak's aides list. Tooling: smaller patch (#17), compare.py (#168).
 
 ## Asked for, not done yet
