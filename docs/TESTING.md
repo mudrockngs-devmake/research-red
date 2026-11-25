@@ -52,6 +52,8 @@ What the bot does that a person would too: opens its way through the sign lady's
 Every curated fight (Route 22, Pewter, Oak + Daisy, Delia, Brock) under each Research Rules setting (default, trainers as singles, wild doubles). `MATRIX.md`: how each fight started. A curated fight must be a double under every setting.
 
 ## Asking the owner mid-run (viewer)
+**Before showing the owner any screenshot:** open it yourself first and check it is the right picture and looks right (mecha64's habit: its own screenshot check caught a wrong picture the owner never had to report).
+
 `viewer.py show SHOT.png --title "Does this look right?" --choices "Yes,No" --wait 10` pops the question up in the Windows browser and waits up to 10 minutes for the reply (printed; exit 2 if none came). `viewer.py answer STAMP` fetches a reply later. The live stream already shows every new screenshot of the newest run.
 
 ## How the checks work

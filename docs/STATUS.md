@@ -17,6 +17,7 @@ _Last updated: 2026-11-25 (STATUS trim; game unchanged since 2026-10-31)_
 - [ ] Try the viewer and the hub's look, Today screen, Settings, desktop shortcut.
 - [ ] The 3 questions at the end of `docs/ART_BIBLE.md`.
 - [ ] Rework draft lines: Oak's grant / Lab Supplies, the lab's Oak rounds (#105), the aide's PC topic, Slowking's pages.
+- [ ] Delete the stray top-level file `as the Reporter) | game |#`? Checked 2026-11-25: an old copy of CREDITS.md from 2026-10-21 (nothing in it that CREDITS.md lacks), not saved in git. Safe to delete; your OK first.
 - [ ] Optional: phone emulator / real hardware (#16); workshop the report's playtest form.
 
 ## Next up
@@ -29,7 +30,7 @@ _Last updated: 2026-11-25 (STATUS trim; game unchanged since 2026-10-31)_
 - [ ] Owner notes 2026-10-31, NOT filed yet (waiting for the owner's OK, then `owner-notes`): six notes (sprites, evolving, Master Balls).
 - [ ] Ideas from claude-setup 2026-11-16: `docs/ideas-from-claude-setup-2026-11-16.md`.
 - [ ] Watch mode (owner 2026-11-02; Medium): `rr_run.c` optionally opens a visible window so the owner can watch Claude play.
-- [ ] Lessons from mecha64 (2026-11-02): three items, including a stray file to check before deleting.
+- [x] Lessons from mecha64 (2026-11-02): (1) safety check before saves: done (b172e6e25); (2) look at every picture before showing it: rule in CLAUDE.md + TESTING.md (2026-11-25); (3) stray file: see Waiting on the owner.
 - [ ] Visual theming overhaul (2026-10-30): one darker, warmer base colour instead of the whites across all menus.
 - [ ] Filed as issues, for later: #166 Pewter scene order (v0.0.28), #161 coloured text (v0.0.25), #164 Day Care and level caps, #165 trainer AI, #163 measure the first fights (v0.0.26).
 
