@@ -1,0 +1,10 @@
+# Keep fixed: things we fixed once that must STAY fixed (after upgrades, template updates, new chats).
+# tools/check-all.sh runs every line, in --quick too, so keep each command fast (a grep, a file check).
+# One line each:   what was fixed (date) | a command that succeeds only while it's still fixed
+# Use "-" as the command for something only a person can see: the monthly tune-up lists those to look at.
+# Add a line each time a fix is confirmed (template rule, owner 2026-11-25).
+The build's check scripts are there (2026-11-25) | test -f tools/research_red/rr_check.py && test -f tools/research_red/test/smoke.py && test -x tools/research_red/rr_install_rom.sh
+ROMs are never saved: *.gba stays git-ignored (2026-11-25) | git check-ignore -q pokefirered.gba && git check-ignore -q some_build.gba
+The safety check runs before every save (template) | test -f .git/hooks/pre-commit
+Save version is set, so old-save breaks get noticed (docs/SAVES.md) | grep -q '^#define RR_SAVE_VERSION [0-9]' include/rr_save_version.h
+Debug menu OFF before any public release (CLAUDE.md) | -

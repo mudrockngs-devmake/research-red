@@ -8,6 +8,7 @@
 # Syntax: every saved bash script parses (bash -n) and every saved Python file compiles.
 # Real mistakes (full run, when installed): ruff and shellcheck, mistake rules only (docs/CODING.md).
 # Own checks: tools/checks.txt, one command per line, e.g.  tests/run.sh  (# lines are skipped).
+# Keep fixed: docs/keep-fixed.txt, "what | command" per line: fixes that must stay fixed (runs in --quick too).
 # Every check has a time limit (2 min; CHECK_LIMIT=SECONDS changes it): one that runs out says
 # TIMED OUT and the step it was in (a test may write its current step to the file in $CHECK_STEP).
 # Exit 1 if anything failed. Runs at low priority; writes nothing in the project.
@@ -89,6 +90,14 @@ if [ "${1:-}" != "--quick" ] && [ -f tools/checks.txt ]; then
     case "$cmd" in ''|'#'*) continue ;; esac
     check "$cmd" bash -c "$cmd" </dev/null
   done < tools/checks.txt
+fi
+if [ -f docs/keep-fixed.txt ]; then   # fixes that must stay fixed: "what | command" per line, in --quick too
+  while IFS='|' read -r what cmd; do
+    case "$what" in ''|'#'*) continue ;; esac
+    cmd="${cmd#"${cmd%%[![:space:]]*}"}"; what="${what%"${what##*[![:space:]]}"}"
+    { [ -z "$cmd" ] || [ "$cmd" = "-" ]; } && continue   # "-" = a look by eye, at the monthly tune-up
+    check "keep fixed: $what" bash -c "$cmd" </dev/null
+  done < docs/keep-fixed.txt
 fi
 [ $bad = 0 ] && echo "All checks passed." || echo "Something failed: see above."
 exit $bad
