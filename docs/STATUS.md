@@ -4,7 +4,7 @@ One-page card: read at the start of every session, update at the end. Older deta
 full wording of shortened items: [history/](history/) (one file per month, newest first;
 the 2026-11-25 trim kept the whole old card in history/2026-11.md).
 
-_Last updated: 2026-11-25 (STATUS trim; game unchanged since 2026-10-31)_
+_Last updated: 2026-11-25 (away run: keep-fixed list, watch mode, #163 sims, idea triage; game unchanged since 2026-10-31)_
 
 ## Now
 - **Plan to the demo:** `docs/ROADMAP.md`, "Road to the demo": v0.0.24 to v0.0.29, then v1.0. Waiting on the owner: which art the demo uses (#167).
