@@ -2,7 +2,7 @@
 
 The owner asked: "push some potential upgrades to Research Red … as we're gaining all this new
 knowledge." These are **ideas to weigh, not approved work**. Each one says where the knowledge
-came from (in `~/scripts/claude-setup/docs/`). This project is public, so anything that changes
+came from (in `~/studio/claude-setup/docs/`). This project is public, so anything that changes
 GitHub settings or deletes a file waits for the owner.
 
 ## GitHub (from `research/github-upgrade-plan.md`)
