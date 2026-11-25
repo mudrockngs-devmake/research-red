@@ -5,6 +5,18 @@ knowledge." These are **ideas to weigh, not approved work**. Each one says where
 came from (in `~/studio/claude-setup/docs/`). This project is public, so anything that changes
 GitHub settings or deletes a file waits for the owner.
 
+## Where each idea stands (checked 2026-11-25, away run)
+- **Already done:** 5 (the stray file was checked: an old copy of CREDITS.md, delete waits for your OK,
+  STATUS "Waiting on the owner"), 10 (fixed in claude-setup), 17 half (this engine already builds with the
+  modern compiler, `arm-none-eabi-gcc`, `MODERN=1`; nothing to add), 18 (README "Credits" says Claude helped).
+- **Need you (GitHub settings or uploads, so not done while you were away):** 1 protect `master`,
+  2 Dependabot, 3 badge and preview picture, 4 topics, 6 shared `inbox` label.
+- **Need an account or a switch you turn on:** 7 OBS remote control, 8 Discord webhook, 11 PokéCommunity.
+- **Bigger, pick when you want them:** 13 expansion trial (Heavy), 14 automatic battle checks
+  (Medium-Heavy; the smoke tests already cover the story scenes), 15 Porytiles / Poryscript, 16 single
+  features, 17 the other half (pull upstream fixes: a merge, best done right after a test build).
+- **Nothing to do here:** 9 (Aseprite notes are in claude-setup), 12 (hub screen, claude-setup).
+
 ## GitHub (from `research/github-upgrade-plan.md`)
 1. **Protect `master`** (free on public repos): a ruleset that blocks force-pushes and deleting
    the branch. One `gh api` call; the commands are in the plan. Light.
