@@ -72,6 +72,13 @@
 // a run plays out the same at any time of day (the Rest menu, day/night and
 // anything random seeded from the clock). Save states keep their clock.
 //
+// Watch mode (owner 2026-11-02): the same file built with -DRR_WINDOW (setup_mgba.sh
+// makes it as rr_watch, when SDL2 is installed) also shows every frame in a window at
+// normal game speed, so a person can follow the run live. Hold Tab to fast-forward;
+// RR_WINDOW_SPEED=2 (or 3, 4...) plays faster; RR_WINDOW_SCALE=4 makes the window bigger
+// (default 3). Closing the window stops the run (exit 5). The normal rr_run has none of
+// this code, so hidden test runs are exactly as fast as before.
+//
 // Stuck detection: if the screen stays identical for N frames while buttons
 // are being pressed (and no idle case applies), it prints "STUCK line frame
 // lastshot" and saves stuck_LINE.png, once per frozen stretch.
@@ -98,6 +105,78 @@ static const char *sOutDir;
 static unsigned long sFrame;         // frames run so far
 static int sLine;                    // current script line
 static char sLastShot[256] = "-";    // last screenshot taken
+
+#ifdef RR_WINDOW
+// Research Red: watch mode, a visible window at normal speed (see the top of the file).
+#include <SDL2/SDL.h>
+static SDL_Window *sWin;
+static SDL_Renderer *sRen;
+static SDL_Texture *sTex;
+static double sNextTick;    // when the next frame is due (ms)
+static double sFrameMs;     // 1000 / 59.73 / speed
+static unsigned long sShown;
+
+static void windowOpen(void)
+{
+    int scale = getenv("RR_WINDOW_SCALE") ? atoi(getenv("RR_WINDOW_SCALE")) : 3;
+    double speed = getenv("RR_WINDOW_SPEED") ? atof(getenv("RR_WINDOW_SPEED")) : 1.0;
+    if (scale < 1)
+        scale = 3;
+    if (speed <= 0)
+        speed = 1.0;
+    sFrameMs = 1000.0 / 59.7275 / speed;
+    if (SDL_Init(SDL_INIT_VIDEO) != 0)
+    {
+        fprintf(stderr, "rr_watch: no window (%s)\n", SDL_GetError());
+        exit(6);
+    }
+    sWin = SDL_CreateWindow("Research Red (watch mode: hold Tab to fast-forward)", SDL_WINDOWPOS_CENTERED,
+                            SDL_WINDOWPOS_CENTERED, W * scale, H * scale, 0);
+    sRen = sWin ? SDL_CreateRenderer(sWin, -1, 0) : NULL;
+    sTex = sRen ? SDL_CreateTexture(sRen, SDL_PIXELFORMAT_ABGR8888, SDL_TEXTUREACCESS_STREAMING, W, H) : NULL;
+    if (!sTex)
+    {
+        fprintf(stderr, "rr_watch: no window (%s)\n", SDL_GetError());
+        exit(6);
+    }
+    SDL_RenderSetLogicalSize(sRen, W, H);
+    sNextTick = SDL_GetTicks();
+}
+
+static void windowFrame(void)
+{
+    SDL_Event e;
+    while (SDL_PollEvent(&e))
+        if (e.type == SDL_QUIT)
+        {
+            printf("WINDOW closed %lu\n", sFrame);
+            fflush(stdout);
+            exit(5);
+        }
+    int fast = SDL_GetKeyboardState(NULL)[SDL_SCANCODE_TAB];
+    sShown++;
+    if (fast && sShown % 8)   // fast-forward: draw 1 frame in 8, no waiting
+        return;
+    SDL_UpdateTexture(sTex, NULL, buf, W * sizeof(color_t));
+    SDL_RenderClear(sRen);
+    SDL_RenderCopy(sRen, sTex, NULL, NULL);
+    SDL_RenderPresent(sRen);
+    if (fast)
+    {
+        sNextTick = SDL_GetTicks();
+        return;
+    }
+    sNextTick += sFrameMs;
+    double now = SDL_GetTicks();
+    if (sNextTick > now)
+        SDL_Delay((Uint32)(sNextTick - now));
+    else if (now - sNextTick > 250)
+        sNextTick = now;   // fell behind (a slow PC): don't rush to catch up
+}
+#define RUN_FRAME(c) do { (c)->runFrame(c); windowFrame(); } while (0)
+#else
+#define RUN_FRAME(c) (c)->runFrame(c)
+#endif
 static int sStuckLimit = 1200;
 static int sStill;                   // frames the screen hasn't changed
 static int sPressedWhileStill;       // buttons pressed during that stretch
@@ -303,14 +382,14 @@ static void escapeGuard(void)
         if (keys < 0)
             break;
         core->setKeys(core, i % 8 < 4 ? keys : 0);
-        core->runFrame(core);
+        RUN_FRAME(core);
         sFrame++;
         sampleFrame();
     }
     for (int i = 0; i < 8; i++)   // let go before the script's keys come back
     {
         core->setKeys(core, 0);
-        core->runFrame(core);
+        RUN_FRAME(core);
         sFrame++;
     }
 }
@@ -384,7 +463,7 @@ static void frames(int keys, int n)
             escapeGuard();
             core->setKeys(core, keys);
         }
-        core->runFrame(core);
+        RUN_FRAME(core);
         sFrame++;
         watchStuck(keys);
         sampleFrame();
@@ -458,6 +537,9 @@ int main(int argc, char **argv)
     core->rtc.override = RTC_FAKE_EPOCH;
     core->rtc.value = FAKE_CLOCK_START * 1000;
     core->reset(core);
+#ifdef RR_WINDOW
+    windowOpen();
+#endif
 
     sOutDir = argv[3];
     FILE *s = fopen(argv[2], "r");
@@ -701,5 +783,8 @@ int main(int argc, char **argv)
             if (sCoverSet[i])
                 printf("COVER %u\n", sCoverSet[i]);
     core->deinit(core);
+#ifdef RR_WINDOW
+    SDL_Quit();
+#endif
     return 0;
 }

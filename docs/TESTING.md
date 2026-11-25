@@ -4,6 +4,8 @@ A headless copy of mGBA plays the game from scripted button presses, takes scree
 
 Live view: add `--watch` (`python3 tools/research_red/test/smoke.py --watch lab`) and the screenshots stream into the viewer page in the Windows browser as they're taken (tools/research_red/viewer, docs/ART_TOOLS.md).
 
+**Watch mode** (owner 2026-11-02): add `--window` (`python3 tools/research_red/test/smoke.py --window lab`) and the chosen scenes play one at a time in a visible window at normal game speed, so you can follow Claude playing. Hold **Tab** to fast-forward; close the window to stop. `RR_WINDOW_SPEED=2` plays at double speed, `RR_WINDOW_SCALE=4` makes the window bigger. The setup scene (intro) still runs hidden. It uses `rr_watch`, the same runner built with a window (setup_mgba.sh makes it when SDL2 is installed); normal runs use `rr_run` and are exactly as fast as before.
+
 ## Run them
 ```
 python3 tools/research_red/test/smoke.py            # all scenarios (about 5 minutes)

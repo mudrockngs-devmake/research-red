@@ -7,7 +7,7 @@
 # Needs gcc, make, curl, libpng and zlib headers (already used by the ROM build).
 #
 # Usage: tools/research_red/test/setup_mgba.sh
-# Result: $RR_TOOLS/rr_run   (smoke.py finds it there)
+# Result: $RR_TOOLS/rr_run   (smoke.py finds it there), and $RR_TOOLS/rr_watch (watch mode) when SDL2 is installed
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -43,3 +43,13 @@ gcc -O2 -include mgba/flags.h -o "$TOOLS/rr_run" "$HERE/rr_run.c" \
     -I"mgba-$MGBA_VER/include" -I"mgba-$MGBA_VER/build/include" \
     "mgba-$MGBA_VER/build/libmgba.a" -lpng -lz -lm -lpthread
 echo "Ready: $TOOLS/rr_run"
+# Watch mode (the same runner with a visible window, normal speed): needs SDL2 (libsdl2-dev).
+if pkg-config --exists sdl2 2>/dev/null; then
+    echo "Compiling rr_watch (watch mode)..."
+    gcc -O2 -DRR_WINDOW -include mgba/flags.h -o "$TOOLS/rr_watch" "$HERE/rr_run.c" \
+        -I"mgba-$MGBA_VER/include" -I"mgba-$MGBA_VER/build/include" \
+        "mgba-$MGBA_VER/build/libmgba.a" $(pkg-config --cflags --libs sdl2) -lpng -lz -lm -lpthread
+    echo "Ready: $TOOLS/rr_watch"
+else
+    echo "(no SDL2: watch mode skipped; sudo apt install libsdl2-dev, then run this again)"
+fi

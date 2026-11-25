@@ -11,6 +11,7 @@ Usage:
   python3 tools/research_red/test/smoke.py lunch banter # just these
   python3 tools/research_red/test/smoke.py --list
   python3 tools/research_red/test/smoke.py --watch lab   # live viewer pops up (tools/research_red/viewer)
+  python3 tools/research_red/test/smoke.py --window lab  # watch mode: plays in a visible window, normal speed
   python3 tools/research_red/test/smoke.py --no-compare  # skip the before/after picture comparison
 
 Output: <workspace>/test-runs/<date>_<version>_<commit>/

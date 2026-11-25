@@ -59,6 +59,8 @@ class Suite:
     first_timeout: int = 600   # seconds of real time per scenario
     timeout: int = 1200
     setup_hint: str = "build rr_run with setup_mgba.sh"
+    window: str = ""           # watch mode (--window): path to rr_watch, the runner with a visible window
+    window_names: tuple = ()   # the scenarios shown in that window (the rest stay hidden)
     after_run: object = None   # called with out_dir once the report is written (e.g. compare.py)
     # Checks run on EVERY scenario (the hack's own, e.g. Research Red's dialogue
     # and leftover checks): extra script lines at the start / end of each
@@ -202,8 +204,12 @@ def run(suite, rom, name, lines, workdir, timeout):
     start = [ln for f in suite.always_start for ln in f(G)]
     end = [ln for f in suite.always_end for ln in f(G)]
     open(script, "w").write("\n".join(with_states(prelude() + start + lines + end + epilogue(), workdir)) + "\n")
+    runner = suite.runner
+    if suite.window and name in suite.window_names:
+        runner, timeout = suite.window, None   # normal game speed: no time limit (close the window to stop)
+        print(f"  {name}: playing in the watch window (hold Tab to fast-forward, close it to stop)", flush=True)
     try:
-        run = subprocess.run([suite.runner, rom, script, sdir], timeout=timeout, check=True,
+        run = subprocess.run([runner, rom, script, sdir], timeout=timeout, check=True,
                              capture_output=True, text=True)
         out = run.stdout
     except subprocess.TimeoutExpired:
@@ -265,8 +271,11 @@ def write_report(suite, results):
 
 
 def main(suite, argv):
-    """Command line: [scenario ...] [--list] [--from NAME]. Exits 1 if anything FAILs."""
+    """Command line: [scenario ...] [--list] [--from NAME] [--window]. Exits 1 if anything FAILs.
+    --window (watch mode): the chosen scenarios play one at a time in a visible window at normal
+    speed (rr_watch, next to rr_run); the setup scenario (`first`) still runs hidden."""
     start_from = None
+    window = "--window" in argv
     if "--from" in argv:
         i = argv.index("--from")
         start_from = argv[i + 1]
@@ -284,6 +293,11 @@ def main(suite, argv):
     wanted = args or list(suite.scenarios)
     if start_from:
         wanted = list(suite.scenarios)[list(suite.scenarios).index(start_from):]
+    if window:
+        suite.window = os.path.join(os.path.dirname(suite.runner), "rr_watch")
+        if not os.path.exists(suite.window):
+            sys.exit(f"{suite.window} not found: run setup_mgba.sh (needs SDL2: libsdl2-dev)")
+        suite.window_names = tuple(wanted)
     for w in wanted:
         if w not in suite.scenarios:
             sys.exit(f"unknown scenario '{w}' (see --list)")
@@ -321,7 +335,7 @@ def main(suite, argv):
                 continue
             if not os.path.exists(os.path.join(workdir, m[1] + ".ss")):
                 sys.exit(f"'{w}' needs the state @{m[1]}, which {suite.first or 'nothing'} didn't save")
-    with concurrent.futures.ThreadPoolExecutor(max_workers=os.cpu_count() or 4) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=1 if suite.window else os.cpu_count() or 4) as pool:
         futures = [pool.submit(run, suite, rom, w, scripts[w], workdir, suite.timeout) for w in rest]
         for f in concurrent.futures.as_completed(futures):
             r = f.result()
