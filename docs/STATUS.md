@@ -19,6 +19,7 @@ _Last updated: 2026-11-25 (STATUS trim; game unchanged since 2026-10-31)_
 - [ ] Rework draft lines: Oak's grant / Lab Supplies, the lab's Oak rounds (#105), the aide's PC topic, Slowking's pages.
 - [ ] Delete the stray top-level file `as the Reporter) | game |#`? Checked 2026-11-25: an old copy of CREDITS.md from 2026-10-21 (nothing in it that CREDITS.md lacks), not saved in git. Safe to delete; your OK first.
 - [ ] Pick from the claude-setup ideas (GitHub settings 1-4, 6; accounts 7, 8, 11; bigger 13-17): `docs/ideas-from-claude-setup-2026-11-16.md`, top section.
+- [ ] Read the theming suggestions draft (yes/no per line): `docs/drafts/theming-suggestions-2026-11-25.md`.
 - [ ] Optional: phone emulator / real hardware (#16); workshop the report's playtest form.
 
 ## Next up
@@ -32,7 +33,7 @@ _Last updated: 2026-11-25 (STATUS trim; game unchanged since 2026-10-31)_
 - [x] Ideas from claude-setup 2026-11-16: sorted 2026-11-25 (top of `docs/ideas-from-claude-setup-2026-11-16.md`): 5, 10, 17 (half), 18 done; the rest need the owner (see Waiting).
 - [x] Watch mode (owner 2026-11-02): done 2026-11-25. `smoke.py --window lab` plays scenes in a visible window at normal speed (Tab fast-forwards); docs/TESTING.md. Tested on breakfast (picture in the E: screenshots folder).
 - [x] Lessons from mecha64 (2026-11-02): (1) safety check before saves: done (b172e6e25); (2) look at every picture before showing it: rule in CLAUDE.md + TESTING.md (2026-11-25); (3) stray file: see Waiting on the owner.
-- [ ] Visual theming overhaul (2026-10-30): one darker, warmer base colour instead of the whites across all menus.
+- [x] Visual theming overhaul (2026-10-30): already shipped in v0.0.23 (CHANGELOG, DESIGN "Interface look"). The suggestions you asked for (font colour, coloured-text rule for #161): draft `docs/drafts/theming-suggestions-2026-11-25.md`.
 - [ ] Filed as issues, for later: #166 Pewter scene order (v0.0.28), #161 coloured text (v0.0.25), #164 Day Care and level caps, #165 trainer AI, #163 measure the first fights (v0.0.26).
 
 ## Open threads
