@@ -1,4 +1,6 @@
 # Research Red's own fast checks, run by tools/check-all.sh (full mode only), one command per line.
-# Keep each one to seconds: no ROM build, no emulator, no `make check` (that is ~30 min).
+# Keep each one to seconds: no ROM build, no `make check` (that is ~30 min). The one emulator check
+# (tools/boot-test.sh, ~5 s) uses the ROM already built and skips when there is none.
 python3 tools/research_red/rr_check.py
 bash check_history.sh
+bash tools/boot-test.sh
