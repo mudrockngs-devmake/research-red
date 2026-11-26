@@ -1,0 +1,10 @@
+# This project's tools and fields: read each month by claude-setup's tune-up
+# (its tool watch list and deep-dive). Add a line when the project starts using a new tool
+# or enters a new field. One per line:
+#   tool | what we use it for | where to see what's new (a releases / changelog link)
+#   field | a subject to keep up with
+pokeemerald-expansion | the base: pokefirered-expansion is gone, FireRed now lives in expansion (IS_FRLG); we take single features | https://github.com/rh-hideout/pokeemerald-expansion/releases
+porymap | map editing | https://github.com/huderlem/porymap/releases
+porytiles | tilesets | https://github.com/grunt-lucas/porytiles/commits
+mgba | playing and testing the ROM | https://mgba.io/downloads.html
+field | Gen 3 ROM hacking (pret, expansion)
