@@ -1,7 +1,10 @@
 # The engine underneath (upstream)
 
-Research Red is built on **pokefirered-expansion** (rh-hideout's expansion of
-pret's FireRed disassembly). Their work keeps improving (new mechanics, fixes),
+Research Red is built on **pokefirered-expansion** by cawtds
+(https://github.com/cawtds/pokefirered-expansion, branch `master`): one person's fork of pret's
+FireRed disassembly that brings in features from rh-hideout's pokeemerald-expansion. (Checked
+2026-12-02: it is not an rh-hideout repo; details in
+`~/departments/games-lab/docs/research-red-engine-2026-12-02.md`.) Their work keeps improving (new mechanics, fixes),
 and every update we pull in can also break something of ours. So we update on
 purpose, not by accident.
 
@@ -10,6 +13,7 @@ purpose, not by accident.
 |---|---|
 | Engine commit we started from | `582676ee8` "fix trainer approach" (2026-09-22) |
 | Last engine update merged | none since the start |
+| Engine checked | 2026-12-02: master still at `582676ee8` (0 new commits, no releases). pret/pokefirered has 4 small fixes since; owner's choice: wait for cawtds |
 | Our first commit | `91d94d219` (2026-10-15) |
 
 ## How our changes stay findable
@@ -20,7 +24,7 @@ purpose, not by accident.
 Once per milestone (v0.1, v0.2...), right after a playtest round, never in the middle of one. Or sooner if a fix or feature we need lands upstream.
 
 ## How to update
-1. Add the remote once: `git remote add upstream <pokefirered-expansion's GitHub URL>`. Confirm the exact repo first; this fork's recent engine commits are by its maintainer cawtds, and the expansion family lives under rh-hideout.
+1. Add the remote once: `git remote add upstream https://github.com/cawtds/pokefirered-expansion.git` (confirmed 2026-12-02: it holds our starting commit `582676ee877aa0dabd78c579d11ce70b4a473f3b`).
 2. `git fetch upstream`, read their changelog/releases since our commit for anything that touches what we changed (battle setup, start menu, trainer slides, field message box, save blocks, intro).
 3. On a branch: `git checkout -b engine-update && git merge upstream/<their release tag or master>`.
 4. Fix conflicts in the `Research Red`-tagged spots. Check `include/global.h` save blocks especially (see [SAVES.md](SAVES.md)).
