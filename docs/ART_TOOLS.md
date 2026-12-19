@@ -2,7 +2,7 @@
 
 Research Red's own art tools live in `tools/research_red/art/`. They need
 only Python 3 and Pillow (Ubuntu: `sudo apt install python3-pil`). Previews
-(GIFs, contact sheets) go to `E:\Workspace\productions\romhacks\research-red\art\toolkit\`
+(GIFs, contact sheets) go to `E:\Workspace\productions\research-red\art\toolkit\`
 on the dev machine; set `RR_TOOLKIT_OUT` to send them somewhere else.
 
 | I want to... | Tool | Section |
@@ -37,7 +37,7 @@ Research Red runs in two lanes (owner, 2026-10-24):
 every piece that will get new art. Each piece has a stage:
 placeholder -> draft -> hand-finished -> **approved**. Only approved pieces
 are in the game. The readable page is [ART_TRACKER.md](ART_TRACKER.md), with a
-copy at `E:\Workspace\productions\romhacks\research-red\ART_TRACKER.md`.
+copy at `E:\Workspace\productions\research-red\ART_TRACKER.md`.
 
     python3 tools/research_red/art/art_gate.py status                 # every piece and its stage
     python3 tools/research_red/art/art_gate.py set ow:elm hand-finished "hair redrawn"
@@ -242,7 +242,7 @@ with the throw frames leaning the way FireRed's Red does.
     python3 tools/research_red/art/aseprite.py open back:ivy
     python3 tools/research_red/art/aseprite.py import ow:elm        # back into the game
 
-`open` copies the picture to `E:\Workspace\productions\romhacks\research-red\art\edit\`
+`open` copies the picture to `E:\Workspace\productions\research-red\art\edit\`
 and opens it in Aseprite with the grid on. Save (PNG, or .aseprite with
 layers). `import` checks it (size, 16 colours, colour 0 = see-through), stores
 it where hand-made art wins (overworld: `bases/hand_<name>.png` + `hand = ...`

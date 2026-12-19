@@ -12,7 +12,7 @@
 set -euo pipefail
 
 REPO="$(cd "$(dirname "$0")/../.." && pwd)"
-WS="/mnt/e/Workspace/productions/romhacks/research-red"
+WS="/mnt/e/Workspace/productions/research-red"
 EMU="/mnt/e/Workspace/productions/romhacks/_emu"
 ARCHIVE="$WS/test-archive"
 NAME="${1:?usage: rr_archive_test.sh <short-test-name>}"

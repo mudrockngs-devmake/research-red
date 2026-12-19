@@ -32,7 +32,7 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-WORKSPACE = "/mnt/e/Workspace/productions/romhacks/research-red"
+WORKSPACE = "/mnt/e/Workspace/productions/research-red"
 
 
 def newest_run():

@@ -51,7 +51,7 @@ sys.path.insert(0, os.path.join(REPO, "tools/research_red/art"))
 sys.path.insert(0, os.path.join(REPO, "tools/research_red"))
 
 PORT = int(os.environ.get("RR_VIEWER_PORT", "8765"))
-WORKSPACE = "/mnt/e/Workspace/productions/romhacks/research-red"
+WORKSPACE = "/mnt/e/Workspace/productions/research-red"
 HOME = os.path.join(WORKSPACE, "viewer")            # the viewer's own folder on E:
 SHOW = os.path.join(HOME, "show")                    # pictures Claude asks about
 ANSWERS = os.path.join(HOME, "answers")              # what the owner sends back

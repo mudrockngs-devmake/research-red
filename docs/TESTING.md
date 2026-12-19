@@ -13,7 +13,7 @@ python3 tools/research_red/test/smoke.py lunch guide # just these
 python3 tools/research_red/test/smoke.py --list      # what's covered
 RR_SHOW_PEEKS=1 python3 tools/research_red/test/smoke.py ivy   # also print every memory peek (debugging)
 ```
-Results go to `E:\Workspace\productions\romhacks\research-red\test-runs\<date>_<version>_<commit>\`:
+Results go to `E:\Workspace\productions\research-red\test-runs\<date>_<version>_<commit>\`:
 - `REPORT.md`: PASS / WARN / FAIL per scenario, with where each one ended (story step, map, team size)
 - `<scenario>.png`: a contact sheet (a grid of up to 30 screenshots) to skim the scene in seconds
 - `<scenario>\`: every screenshot, plus `timeout_*.png` / `stuck_*.png` when something went wrong
@@ -86,7 +86,7 @@ python3 tools/research_red/test/monkey.py                          # every start
 python3 tools/research_red/test/monkey.py --seeds 5 --minutes 30   # a bigger hunt (about 6 minutes)
 python3 tools/research_red/test/monkey.py --seed 1234 pewter       # replay one
 ```
-Results: `E:\Workspace\productions\romhacks\research-red\test-runs\monkey\<date>_<version>_<commit>_seed<N>\` (a screenshot every 10 seconds).
+Results: `E:\Workspace\productions\research-red\test-runs\monkey\<date>_<version>_<commit>_seed<N>\` (a screenshot every 10 seconds).
 First hunt (2026-10-27, v0.0.19 build): 30 runs x 30 game minutes, nothing broke.
 
 ## Battle simulations (`balance.py`)

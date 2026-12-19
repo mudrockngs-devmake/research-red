@@ -24,7 +24,7 @@ import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(REPO, "docs/story")
-SYNC = "/mnt/e/Workspace/productions/romhacks/research-red/story"
+SYNC = "/mnt/e/Workspace/productions/research-red/story"
 
 # Demo region (through Brock), in story order
 AREAS = [

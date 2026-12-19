@@ -33,7 +33,7 @@ sys.path.insert(0, HERE)
 import artlib  # noqa: E402
 
 ASEPRITE = os.environ.get("RR_ASEPRITE", "/mnt/e/SteamLibrary/steamapps/common/Aseprite/Aseprite.exe")
-EDIT = "/mnt/e/Workspace/productions/romhacks/research-red/art/edit"
+EDIT = "/mnt/e/Workspace/productions/research-red/art/edit"
 CAST = os.path.join(artlib.REPO, "graphics/research_red/cast")
 HANDMADE = os.path.join(artlib.REPO, "graphics/research_red/cast_handmade")
 

@@ -30,8 +30,8 @@ import artlib  # noqa: E402
 REPO = artlib.REPO
 TRAINERS_H = os.path.join(REPO, "src/data/graphics/trainers.h")
 TRACKER_MD = os.path.join(REPO, "docs/ART_TRACKER.md")
-TRACKER_COPY = "/mnt/e/Workspace/productions/romhacks/research-red/ART_TRACKER.md"
-ANSWERS = "/mnt/e/Workspace/productions/romhacks/research-red/viewer/answers"
+TRACKER_COPY = "/mnt/e/Workspace/productions/research-red/ART_TRACKER.md"
+ANSWERS = "/mnt/e/Workspace/productions/research-red/viewer/answers"
 
 # battle:<cast> -> (the trainers.h picture name, what the game used before)
 BATTLE = {
