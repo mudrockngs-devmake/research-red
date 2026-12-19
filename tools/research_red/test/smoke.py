@@ -35,7 +35,7 @@ import rr_checks  # noqa: E402
 import tester as T  # noqa: E402
 from tester import advance, check, expect, play_until, ready, scene_end, start_menu_item, step  # noqa: E402
 
-TOOLS = os.environ.get("RR_TOOLS", os.path.expanduser("~/studio/romhack-tools"))
+TOOLS = os.environ.get("RR_TOOLS", os.path.expanduser("~/cache/research-red"))
 WORKSPACE = "/mnt/e/Workspace/productions/research-red"
 STORY = "VAR_0x40FE"  # story progress, see CLAUDE.md
 

@@ -43,12 +43,15 @@ jobs:
       - name: Reuse the test runner (mGBA) from earlier runs
         uses: actions/cache@v4
         with:
-          path: ~/studio/romhack-tools
+          path: |
+            ~/devtools/cmake-3.30.5-linux-x86_64
+            ~/devtools/mgba-0.10.5
+            ~/cache/research-red
           key: rr-run-${{ hashFiles('tools/research_red/test/setup_mgba.sh', 'tools/research_red/test/rr_run.c') }}
 
       - name: Build the test runner
         run: |
-          test -x ~/studio/romhack-tools/rr_run || tools/research_red/test/setup_mgba.sh
+          test -x ~/cache/research-red/rr_run || tools/research_red/test/setup_mgba.sh
 
       - name: Run the smoke tests
         run: |

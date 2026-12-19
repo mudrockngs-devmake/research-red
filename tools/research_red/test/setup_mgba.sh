@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Research Red: build the headless test runner (rr_run) once per machine.
 #
-# Downloads CMake and the mGBA 0.10.5 source into $RR_TOOLS (default
-# ~/studio/romhack-tools, outside the repo), builds mGBA as a library with no
-# window/sound/Qt, and compiles tools/research_red/test/rr_run.c against it.
+# Downloads CMake and the mGBA 0.10.5 source into $RR_BUILD (default ~/devtools,
+# other people's programs, outside the repo), builds mGBA as a library with no
+# window/sound/Qt, and compiles tools/research_red/test/rr_run.c against it into
+# $RR_TOOLS (default ~/cache/research-red: rebuildable, so it lives in the cache).
 # Needs gcc, make, curl, libpng and zlib headers (already used by the ROM build).
 #
 # Usage: tools/research_red/test/setup_mgba.sh
@@ -11,18 +12,19 @@
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
-TOOLS="${RR_TOOLS:-$HOME/studio/romhack-tools}"
+TOOLS="${RR_TOOLS:-$HOME/cache/research-red}"
+BUILD="${RR_BUILD:-$HOME/devtools}"
 CMAKE_VER=3.30.5
 MGBA_VER=0.10.5
-mkdir -p "$TOOLS"
-cd "$TOOLS"
+mkdir -p "$TOOLS" "$BUILD"
+cd "$BUILD"
 
 if [ ! -x "cmake-$CMAKE_VER-linux-x86_64/bin/cmake" ]; then
     echo "Downloading CMake $CMAKE_VER..."
     curl -sL -o cmake.tgz "https://github.com/Kitware/CMake/releases/download/v$CMAKE_VER/cmake-$CMAKE_VER-linux-x86_64.tar.gz"
     tar xzf cmake.tgz && rm cmake.tgz
 fi
-CMAKE="$TOOLS/cmake-$CMAKE_VER-linux-x86_64/bin/cmake"
+CMAKE="$BUILD/cmake-$CMAKE_VER-linux-x86_64/bin/cmake"
 
 if [ ! -f "mgba-$MGBA_VER/build/libmgba.a" ]; then
     echo "Downloading and building mGBA $MGBA_VER (a few minutes)..."
@@ -35,7 +37,7 @@ if [ ! -f "mgba-$MGBA_VER/build/libmgba.a" ]; then
         -DBUILD_SHARED=OFF -DBUILD_STATIC=ON -DM_CORE_GB=OFF -DUSE_DEBUGGERS=OFF \
         -DCMAKE_BUILD_TYPE=Release > cmake.log 2>&1
     make -j"$(nproc)" mgba > build.log 2>&1
-    cd "$TOOLS"
+    cd "$BUILD"
 fi
 
 echo "Compiling rr_run..."

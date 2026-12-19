@@ -85,13 +85,11 @@ still only"), objects, trainer pictures (fronts and backs) and every Pokémon
 (front frames, back, overworld), plus `catalogue.md`: which `OBJ_EVENT_GFX_`
 name uses which picture and how many frames it really has.
 
-With a sparse copy of pret's pokeemerald in `~/studio/romhack-tools/pokeemerald-ref`
+With a clone of pret's pokeemerald in `~/devtools/upstream/pokeemerald`
 (people, trainer front and back pictures), `library.py emerald` adds Emerald's
 people as well (about 125 more bodies to build from):
 
-    git clone --depth 1 --filter=blob:none --sparse https://github.com/pret/pokeemerald.git ~/studio/romhack-tools/pokeemerald-ref
-    cd ~/studio/romhack-tools/pokeemerald-ref
-    git sparse-checkout set graphics/object_events/pics/people graphics/trainers/front_pics graphics/trainers/back_pics graphics/object_events/palettes
+    git clone --depth 1 https://github.com/pret/pokeemerald.git ~/devtools/upstream/pokeemerald
 
 ## Overworld sprites
 
@@ -337,12 +335,12 @@ in Porymap.
 
 For a place with its own look (a greenhouse, a fossil park) use
 [Porytiles](https://github.com/grunt-lucas/porytiles), installed in
-`~/studio/romhack-tools/porytiles/`. It builds a tileset from layer PNGs (bottom,
+`~/devtools/porytiles/`. It builds a tileset from layer PNGs (bottom,
 middle, top; 128 pixels wide) and handles palettes and duplicate tiles:
 
-    ~/studio/romhack-tools/porytiles/porytiles create-tileset --secondary gTileset_RR_Greenhouse
+    ~/devtools/porytiles/porytiles create-tileset --secondary gTileset_RR_Greenhouse
     # draw the layer PNGs it sets up, then:
-    ~/studio/romhack-tools/porytiles/porytiles compile-tileset gTileset_RR_Greenhouse
+    ~/devtools/porytiles/porytiles compile-tileset gTileset_RR_Greenhouse
 
 User guide: https://grunt-lucas.github.io/porytiles-user-docs. Porytiles
 recompiles a whole tileset, so for small additions to an existing one prefer
@@ -355,7 +353,7 @@ recompiles a whole tileset, so for small additions to an existing one prefer
 | [Porymap](https://github.com/huderlem/porymap) 6.3 | The standard map editor: paint blocks, collision, place people, warps, signs | Windows: `E:\Workspace\_tools\Porymap\porymap.exe`, open the project folder through `\\wsl.localhost\<Ubuntu>\home\<you>\...\research-red` |
 | [Aseprite](https://www.aseprite.org) 1.3 | The pixel editor most Pokémon spriters use; `aseprite.py` opens and imports for you | Windows (Steam): `E:\SteamLibrary\steamapps\common\Aseprite\` |
 | [LibreSprite](https://libresprite.github.io) 1.3 (free) | A free alternative | Windows: `E:\Workspace\_tools\LibreSprite\libresprite.exe` |
-| Porytiles 2.0 | Whole tilesets from layer PNGs | Ubuntu: `~/studio/romhack-tools/porytiles/` |
+| Porytiles 2.0 | Whole tilesets from layer PNGs | Ubuntu: `~/devtools/porytiles/` |
 | gbagfx | PNG to GBA formats (the build runs it) | `tools/gbagfx/` |
 
 Porymap edits the real project files: save, then build, check (`rr_check.py`)

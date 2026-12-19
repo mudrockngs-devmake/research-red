@@ -4,7 +4,7 @@ FireRed hack on pokefirered-expansion. Repo: mudrockngs-devmake/research-red. Ow
 Documentation index: `docs/README.md`.
 
 ## Start and end of every session
-- **Start:** read `docs/STATUS.md` (current build, what's waiting, what's next, anything half-finished), then `git log -5` and `gh issue list`. If `~/studio/romhack-tools/rr_run` is missing, run `tools/research_red/test/setup_mgba.sh`.
+- **Start:** read `docs/STATUS.md` (current build, what's waiting, what's next, anything half-finished), then `git log -5` and `gh issue list`. If `~/cache/research-red/rr_run` is missing, run `tools/research_red/test/setup_mgba.sh`.
 - **End (or before the owner restarts):** update `docs/STATUS.md`, make sure everything is committed and pushed, and log the session cost (`session-cost`, saved automatically by the status line) in STATUS / the round's NOTES.md.
 
 ## Working rules

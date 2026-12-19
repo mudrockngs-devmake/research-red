@@ -20,7 +20,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.a
 TOOLKIT_OUT = os.environ.get("RR_TOOLKIT_OUT", "/mnt/e/Workspace/productions/research-red/art/toolkit")
 PEOPLE = os.path.join(REPO, "graphics/object_events/pics/people")
 # pret's pokeemerald, sparse copy (people + trainer pics), kept outside the repo
-EMERALD_REF = os.path.expanduser("~/studio/romhack-tools/pokeemerald-ref")
+EMERALD_REF = os.path.expanduser("~/devtools/upstream/pokeemerald")
 # bases borrowed from outside the repo are copied here so the build never needs EMERALD_REF
 OW_DIR = os.path.join(REPO, "graphics/research_red/overworld")
 REF_ART = "/mnt/e/Workspace/productions/research-red/art/ref/ResearchRed_ref_art"

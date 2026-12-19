@@ -179,7 +179,7 @@ Research Red's adjustments to the engine tests (each marked `Research Red`):
 ```
 tools/research_red/test/setup_mgba.sh
 ```
-Downloads CMake and mGBA 0.10.5 into `~/studio/romhack-tools/` (outside the repo) and builds `rr_run`. Takes a few minutes. Run it again if `~/studio/romhack-tools` is ever deleted.
+Downloads CMake and mGBA 0.10.5 into `~/devtools/` (outside the repo) and builds `rr_run` and `rr_watch` into `~/cache/research-red/`. Takes a few minutes the first time. Run it again if either folder is ever deleted.
 
 ## Adding a scenario
 Paths: `python3 tools/research_red/test/route_plan.py MAP_FROM x y MAP_TO [x y]` prints the steps (doors included). To walk without wild battles, wrap the walk in `T.set_flag("FLAG_RR_NO_ENCOUNTERS")` ... `T.clear_flag(...)` (the runner's `poke` command).
