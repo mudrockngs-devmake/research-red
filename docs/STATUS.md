@@ -29,6 +29,7 @@ _Last updated: 2026-11-25 (away run: keep-fixed list, watch mode, #163 sims, ide
 - Owner tasks: #129 credits list, #130 Oak's aides list. Tooling: smaller patch (#17), compare.py (#168).
 
 ## Asked for, not done yet
+- [ ] **From claude-setup / Claude Hub (2026-12-19), owner, HIGH PRIORITY:** the hub is being overhauled so labs share their tools and lessons (each lab gets a `docs/HUB.md`, one studio-wide tool index that refreshes itself, studio-wide lessons lifted out of single-project memories). Once claude-setup says it is done: check in: read its STATUS/HISTORY for the new rules, follow them here, and list this project's tools and lessons that belong in a lab (or that a lab already has, so we stop duplicating).
 - [ ] Unify testers (claude-setup 12-01): shared kit `~/studio/claude-setup/tools/testkit.py` (TEST-TOOLS.md top): use its `check`/`report` and `repeat` (flaky runs) in the tester. Light.
 - [ ] Owner notes 2026-10-31, NOT filed yet (waiting for the owner's OK, then `owner-notes`): six notes (sprites, evolving, Master Balls).
 - [x] Ideas from claude-setup 2026-11-16: sorted 2026-11-25 (top of `docs/ideas-from-claude-setup-2026-11-16.md`): 5, 10, 17 (half), 18 done; the rest need the owner (see Waiting).
