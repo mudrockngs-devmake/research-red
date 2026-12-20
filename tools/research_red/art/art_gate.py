@@ -238,7 +238,7 @@ def cmd_tracker():
     try:
         os.makedirs(os.path.dirname(TRACKER_COPY), exist_ok=True)
         open(TRACKER_COPY, "w", newline="\r\n").write(text)
-        print("tracker -> docs/ART_TRACKER.md and E:\\Workspace\\productions\\romhacks\\research-red\\ART_TRACKER.md")
+        print("tracker -> docs/ART_TRACKER.md and E:\\Workspace\\productions\\research-red\\ART_TRACKER.md")
     except OSError:
         print("tracker -> docs/ART_TRACKER.md")
     return 0

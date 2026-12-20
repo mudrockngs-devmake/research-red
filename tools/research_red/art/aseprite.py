@@ -9,7 +9,7 @@
   python3 tools/research_red/art/aseprite.py import ow:elm        # bring the edit back into the game
   python3 tools/research_red/art/aseprite.py list                 # what's out for editing
 
-`open` copies the picture to E:\\Workspace\\productions\\romhacks\\research-red\\art\\edit\\
+`open` copies the picture to E:\\Workspace\\productions\\research-red\\art\\edit\\
 and opens it in Aseprite (Windows) zoomed, with the frame grid showing. Draw,
 then File > Save (keep it a PNG, or save an .aseprite with layers: both work).
 

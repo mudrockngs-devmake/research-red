@@ -11,7 +11,7 @@ Writes docs/story/:
                                   scenes, battle lines, Pokédex banter) for proofreading
 
 Usage: python3 tools/research_red/export_story.py [--sync]
-  --sync  also copy docs/story to E:\\Workspace\\productions\\romhacks\\research-red\\story\\
+  --sync  also copy docs/story to E:\\Workspace\\productions\\research-red\\story\\
 Regenerate after any story change; the files are generated, edit copies and
 send them back rather than editing these in place.
 """

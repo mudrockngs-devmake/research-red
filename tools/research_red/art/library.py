@@ -13,7 +13,7 @@ has (3 = stands still, 9+ = walks).
 ("emerald" needs pret's pokeemerald people sheets in ~/devtools/upstream/pokeemerald,
 see docs/ART_TOOLS.md; recipes can use them as bases with the "em:" prefix.)
 
-Output: E:\\Workspace\\productions\\romhacks\\research-red\\art\\toolkit\\library\\
+Output: E:\\Workspace\\productions\\research-red\\art\\toolkit\\library\\
 """
 import glob
 import os

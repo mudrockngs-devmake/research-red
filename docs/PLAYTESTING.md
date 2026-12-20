@@ -40,7 +40,7 @@ You can report in chat, or file it directly: GitHub, Issues tab, New issue, "Bug
 |---|---|
 | ROM to play | `E:\Workspace\productions\research-red\ResearchRed_local.gba` |
 | Every build | `E:\Workspace\productions\research-red\builds\` |
-| Screenshots, saves, states | `E:\Workspace\productions\romhacks\_emu\` (emptied into the archive after each round) |
+| Screenshots, saves, states | `E:\Workspace\productions\research-red\_emu\` (emptied into the archive after each round) |
 | Past rounds | `E:\Workspace\productions\research-red\test-archive\` (`INDEX.md` lists them) |
 | Automated test runs | `E:\Workspace\productions\research-red\test-runs\` (contact sheets per scene) |
 | Player guides | `E:\Workspace\productions\research-red\player-docs\` |

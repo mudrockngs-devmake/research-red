@@ -30,7 +30,7 @@ the newest test run (test-runs\\), samples, mockups, what's-new reports, cast ar
 Claude's scratch folders. Pause it, filter it, click a picture to view it full window. Only this computer can reach the page
 (it listens on 127.0.0.1). It's light: the page asks for news once a second.
 Replies (board sends, notes typed in the page) land in
-E:\\Workspace\\productions\\romhacks\\research-red\\viewer\\answers\\ and `answers` prints them.
+E:\\Workspace\\productions\\research-red\\viewer\\answers\\ and `answers` prints them.
 """
 import json
 import os
