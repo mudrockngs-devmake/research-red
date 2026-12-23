@@ -27,6 +27,22 @@ The demo runs from the intro call through Brock and ends at Pewter. Each build i
 
 Left out of the demo unless the owner says otherwise: #126 #130 #132 and the feature ideas (#1 #15 #17 #29 #33 #49 #52 #55 #59 #60 #66 #67 #68 #74 #101 #102 #103 #131), the Art Kit lane (#104), and tooling #168.
 
+### Open items from the old demo checklist (carried over from docs/CHECKLIST.md, 12-23)
+
+Unticked there and not in this roadmap by name. Not checked against the game or the GitHub issues, so some may be done or dropped: check before building. The rest of the old checklist (ticked items, encounter tables, the v0.0.12 round) is kept word for word in `archive/retired/docs/CHECKLIST.md`.
+
+- [ ] Cell Phone key item: registered numbers (Elm, Jenny, Oak, Delia); calling Elm opens the Research Rules menu (see v0.2)
+- [ ] Mimey uses the Mr. Mime overworld sprite (verify), Johto balls behind the Kanto table (verify)
+- [ ] Viridian Gym roof hole as map art (Porymap) to match the "hole from the inside" text
+- [ ] Route 2 NPC, Abra encounter, trade-house Mimey gag text
+- [ ] Pewter NPCs: Gym Guide, Museum curator (forms talk with Ivy), Jigglypuff fan, Mart clerk
+- [ ] Demo end card; first badge group call (if the call UI is ready)
+- [ ] Visual overhaul research: community battle UI branches (healthboxes, backgrounds, stat displays) in the style of Radical Red / HGSS hacks; credit authors
+- [ ] Battle UI configs: show types, move effectiveness, physical/special icons, fast HP/EXP bars, trainer slide messages (check expansion configs first)
+- [ ] Intro player pictures from `intro_player_m/f.png` (resize/pad to the size the intro expects)
+- [ ] Testing extras: mGBA Lua debug overlay for the owner (map, X/Y, story vars), bug-report hotkey to `_emu/bug-reports/`
+- [ ] Release checklist: debug OFF, version stamp, patch only (never a ROM)
+
 ## 0. Fix first (before anything new)
 | # | What | Work | Risk |
 |---|---|---|---|
@@ -106,7 +122,7 @@ Every decision is on its issue; the character sheets are in `docs/characters/`, 
 
 **Already in master (since v0.0.15):** Pewter rematch outside the Center (#10); level caps on/off, counting badges, Rare Candy cap, catch-up EXP, Rules shows the cap (#41); Johto Pokémon and the evolution-level rule in every demo table, one Fishing Rod (#59); TV homage; Diglett's Cave and the League gate closed; Oak/Ivy line updates; reference database and character sheets.
 
-**Step 1: dialogue pass, scene by scene** (Claude redrafts in the sheets' voices, the owner reviews in chat): every demo scene, plus `docs/characters/REWORK.md` (Elm knows his Jenny, the dinner-at-Delia's bet, the joint paper with Oak as PI, the Viridian City sing-along with the owner's phrases, Elm and Jenny saw your Brock win), tutorial banter for new features (Ranch Pager, PC, DexNav, Options > Research Rules), Brock watch scene (`docs/scenes/pewter_brock_watch.md`).
+**Step 1: dialogue pass, scene by scene** (Claude redrafts in the sheets' voices, the owner reviews in chat): every demo scene, plus `docs/characters/REWORK.md` (done in v0.0.16; the page is now `archive/retired/docs/characters/REWORK.md`) (Elm knows his Jenny, the dinner-at-Delia's bet, the joint paper with Oak as PI, the Viridian City sing-along with the owner's phrases, Elm and Jenny saw your Brock win), tutorial banter for new features (Ranch Pager, PC, DexNav, Options > Research Rules), Brock watch scene (`docs/scenes/pewter_brock_watch.md`).
 
 **Step 2: systems and content** (test each one):
 - Menus: Start menu cleanup (Rules into Options #45, Guide into the Pokédex), DexNav, rename + restore names (#71).

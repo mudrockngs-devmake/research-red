@@ -246,6 +246,10 @@ layers). `import` checks it (size, 16 colours, colour 0 = see-through), stores
 it where hand-made art wins (overworld: `bases/hand_<name>.png` + `hand = ...`
 in the recipe; battle/back/portrait: `cast_handmade/<name>/`) and rebuilds.
 
+Two rules (carried over from docs/ASSETS.md, 12-23):
+- Never draw over another artist's sprite without permission; credit every community sprite in `CREDITS.md`.
+- Large reference art (full-body images) stays OUTSIDE the repo at `E:\Workspace\productions\research-red\art\`. Always keep the original full-color file in `art\` and export the GBA version.
+
 ## Live viewer and scene board
 
     python3 tools/research_red/viewer/viewer.py open                 # the page, in the Windows browser

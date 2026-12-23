@@ -6,7 +6,6 @@ Start here. Everything about how the project works, in one place.
 - **[STATUS.md](STATUS.md)**: the current build, what's waiting on whom, what's next. Read this first in every session; update it at the end of every session.
 - [history/](history/): finished runs and older STATUS notes, one file per month.
 - [ROADMAP.md](ROADMAP.md): every open issue, easiest and safest first, and what goes in the next playtest.
-- [CHECKLIST.md](CHECKLIST.md): the long plan, milestone by milestone.
 - [CHANGELOG.md](CHANGELOG.md): what changed in each test build (becomes the release notes).
 - Bugs and ideas: [GitHub Issues](https://github.com/mudrockngs-devmake/research-red/issues), grouped by milestone.
 
@@ -30,7 +29,7 @@ Start here. Everything about how the project works, in one place.
 - [reference/VOICES_EARLY_ANIME.md](reference/VOICES_EARLY_ANIME.md): how each cast member talked in the early anime, and our sitcom take, with sample lines.
 - [story/](story/README.md): every scene, map and line exported for reading (FULL_SCRIPT.md reads it all in order).
 - [FLAGS_VARS.md](FLAGS_VARS.md): every flag, var and trainer Research Red uses.
-- [ARTIST_GUIDE.md](ARTIST_GUIDE.md): how to make or replace art. [ASSETS.md](ASSETS.md): the asset list.
+- [ARTIST_GUIDE.md](ARTIST_GUIDE.md): how to make or replace art.
 - [ART_TOOLS.md](ART_TOOLS.md): the Art Kit: sprite library, overworld sprite recipes and walking frames, battle pictures, map pieces, new buildings, Porymap/Porytiles.
 - [ART_BIBLE.md](ART_BIBLE.md): how Research Red looks (the rules every sprite, picture and tile follows). [ART_TRACKER.md](ART_TRACKER.md): every piece that will get new art and its stage; only approved pieces are in the game (generated).
 - [RESOURCES.md](RESOURCES.md): sources and credit rules. [../CREDITS.md](../CREDITS.md): who made what, and permissions.

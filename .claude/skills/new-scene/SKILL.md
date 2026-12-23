@@ -22,4 +22,4 @@ Conventions: docs/DEV_GUIDE.md, docs/STYLE_GUIDE.md, docs/DESIGN.md (rules the s
 6. **Test**: a smoke scenario in `tools/research_red/test/smoke.py` that plays the scene to its end and checks
    memory (`expect(...)`), plus a debug skip if the scene is hard to reach. Run it, open its contact sheet.
 7. **Exports**: `python3 tools/research_red/export_story.py --sync` (docs/story/), `rr_check.py`.
-8. Commit with the issue number; tick docs/CHECKLIST.md if the scene is on it.
+8. Commit with the issue number; update docs/ROADMAP.md if the scene is on it.

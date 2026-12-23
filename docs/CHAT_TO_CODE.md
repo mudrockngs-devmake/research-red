@@ -2,7 +2,7 @@
 
 1. The owner designs scenes, dialogue, teams and systems in the claude.ai Research Red project.
 2. Each finished design is saved as a scene spec in `docs/scenes/` using the template below (the owner pastes it in or asks Claude Code to create it).
-3. Claude Code implements the spec, ticks `docs/CHECKLIST.md`, and reports engine limits back to the owner.
+3. Claude Code implements the spec, updates `docs/ROADMAP.md`, and reports engine limits back to the owner.
 
 ## Scene spec template
 ```
