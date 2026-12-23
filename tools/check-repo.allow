@@ -1,0 +1,5 @@
+# Known and fine (owner said yes 2026-12-23): link-cable helper programs that came with the
+# upstream pret/pokefirered decomp (added 2022), public there too; not ROMs of the game.
+data/mb_berry_fix.gba
+data/mb_colosseum.gba
+data/mb_ereader.gba

@@ -1,0 +1,5 @@
+#!/bin/sh
+# Claude Hub safety check: stops a save whose message holds personal details. See tools/check-repo.sh.
+[ -x tools/check-repo.sh ] || exit 0
+grep -q -- --message tools/check-repo.sh || exit 0   # an older copy without the message check
+exec tools/check-repo.sh --message "$1"

@@ -5,6 +5,6 @@
 # Add a line each time a fix is confirmed (template rule, owner 2026-11-25).
 The build's check scripts are there (2026-11-25) | test -f tools/research_red/rr_check.py && test -f tools/research_red/test/smoke.py && test -x tools/research_red/rr_install_rom.sh
 ROMs are never saved: *.gba stays git-ignored (2026-11-25) | git check-ignore -q pokefirered.gba && git check-ignore -q some_build.gba
-The safety check runs before every save (template) | test -f .git/hooks/pre-commit
+The safety check runs before every save (template; via .githooks since core.hooksPath, fixed 12-23) | grep -q check-repo .githooks/pre-commit && test -x .githooks/commit-msg
 Save version is set, so old-save breaks get noticed (docs/SAVES.md) | grep -q '^#define RR_SAVE_VERSION [0-9]' include/rr_save_version.h
 Debug menu OFF before any public release (CLAUDE.md) | -

@@ -10,3 +10,7 @@ if ! out=$(python3 tools/research_red/rr_check.py 2>&1); then
     echo "their tool), then commit again. docs/DEV_GUIDE.md explains each check."
     exit 1
 fi
+# Claude Hub safety check (secrets, personal details, game files, very big files). core.hooksPath
+# means git skips .git/hooks, so it must be called from here (missed 10-28 to 12-23, audit round 3).
+[ -x tools/check-repo.sh ] || exit 0
+exec tools/check-repo.sh --staged
